@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Next Gig — RPS Surfers</title>
+  <meta name="description" content="Our next live gig, music on Bandcamp, and YouTube playlist.">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #e8d8bd;
+      color: #18202c;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      /* Palette sampled from Silver Surfer, Live InDnegev 2014:
+         desert sky blue -> bleached canopy cream -> Negev sand */
+      background-image:
+        radial-gradient(ellipse 90% 50% at 15% 0%, rgba(154, 193, 224, 0.55), transparent 65%),
+        radial-gradient(ellipse 85% 45% at 88% 4%, rgba(245, 232, 206, 0.75), transparent 60%),
+        linear-gradient(180deg, #cddfeb 0%, #ede3cf 42%, #e6d1ae 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+    .card {
+      background: rgba(255, 252, 246, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(29, 38, 56, 0.12);
+      box-shadow: 0 18px 40px -24px rgba(29, 38, 56, 0.32);
+    }
+    .pulse-dot {
+      box-shadow: 0 0 0 0 rgba(127, 31, 38, 0.6);
+      animation: pulse-ring 2.2s infinite;
+    }
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(127, 31, 38, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(127, 31, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(127, 31, 38, 0); }
+    }
+    .eq-bar {
+      animation: eq 1.1s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.25s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    @keyframes eq {
+      0% { height: 25%; }
+      100% { height: 100%; }
+    }
+  </style>
+</head>
+<body class="selection:bg-[#7f1f26]/20 selection:text-[#18202c]">
+
+  <script>
+    /* =====================================================================
+       EDIT THIS SECTION TO UPDATE YOUR NEXT GIG & LINKS
+       Commit and push index.html to your GitHub Pages repo to go live!
+       ===================================================================== */
+    const DEFAULT_CONFIG = {
+      bandName: "RPS SURFERS",
+      tagline: "Surf rock from Tel Aviv-Yafo",
+
+      // --- Next Gig (update manually before each show) ---
+      gig: {
+        title: "RPS Surfers & The Shilees — Live at Ladin Uganda",
+        // ISO format with timezone offset (+02:00 winter IST, +03:00 summer IDT)
+        startISO: "2026-12-28T21:30:00+02:00",
+        endISO: "2026-12-28T23:30:00+02:00",
+        // Shown until startISO is filled in
+        displayTime: "21:30 – 23:30",
+        // Venue timezone so visitors anywhere see the show's local time
+        timeZone: "Asia/Jerusalem",
+        venue: "Ladin Uganda",
+        address: "5 Beit HaBad, Simtat Beit HaBad 5, Tel Aviv-Yafo, 6684208",
+        note: "With The Shilees",
+        guestBandName: "The Shilees",
+        guestBandUrl: "https://theshilees.bandcamp.com/album/were-gonna-fall-in-love-all-over-again",
+        ticketUrl: "" // optional: paste ticket link, or leave "" to hide
+      },
+
+      // --- Bandcamp ---
+      // On Bandcamp: open Harake Gang -> Share / Embed -> Embed this album -> copy the iframe src="..." URL
+      // Example: "https://bandcamp.com/EmbeddedPlayer/album=1234567890/size=large/bgcol=141418/linkcol=f59e0b/tracklist=true/artwork=small/transparent=true/"
+      bandcampAlbumTitle: "Harake Gang",
+      bandcampEmbedUrl: "https://bandcamp.com/EmbeddedPlayer/album=3832890634/size=large/bgcol=fffcf6/linkcol=7f1f26/tracklist=false/transparent=true/",
+      bandcampPageUrl: "https://rpssurfers.bandcamp.com/album/harake-gang",
+
+      // --- YouTube Playlist & Featured Video ---
+      youtubePlaylistId: "PLzOly4Dt_SEMdZ5UtUaYFgh3K8l_dlrlO",
+      youtubePlaylistUrl: "https://youtube.com/playlist?list=PLzOly4Dt_SEMdZ5UtUaYFgh3K8l_dlrlO&si=jAZpv4zd-HPT9_wT",
+      featuredVideoId: "ZRhdd642M60",
+      featuredVideoTitle: "Silver Surfer — Live InDnegev 2014",
+      featuredVideoUrl: "https://www.youtube.com/watch?v=ZRhdd642M60",
+
+      // Set to false before publishing if you want to hide the "Customize & copy GitHub config" link
+      showEditHelper: false
+    };
+  </script>
+
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-16 sm:pt-12 sm:pb-20">
+
+    <!-- Header -->
+    <header class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1d2638]/10 border border-[#1d2638]/20 text-[#1d2638] text-xs font-semibold tracking-widest uppercase mb-4">
+        <span class="w-2 h-2 rounded-full bg-[#7f1f26] pulse-dot"></span>
+        <span>What’s the next gig?</span>
+      </div>
+      <h1 id="band-name" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18202c]">
+        RPS SURFERS
+      </h1>
+      <p id="band-tagline" class="text-sm text-[#4a5568] mt-1.5">
+        Surf rock from Tel Aviv-Yafo
+      </p>
+    </header>
+
+    <!-- 1. NEXT GIG HERO CARD -->
+    <section id="gig-section" aria-label="Next gig details" class="card rounded-3xl p-6 sm:p-7 mb-6 relative overflow-hidden">
+      <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#7f1f26] via-[#c99024] to-[#4f88b8]"></div>
+
+      <div class="flex items-start justify-between gap-4 mb-5">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7f1f26] mb-1.5">
+            Next Show
+          </p>
+          <p id="gig-date-main" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#18202c] leading-tight">
+            Mon, Dec 28, 2026
+          </p>
+          <p id="gig-time" class="text-base sm:text-lg font-medium text-[#3b4658] mt-1">
+            21:30 (Israel time)
+          </p>
+        </div>
+        <div id="gig-countdown" class="shrink-0 text-center px-3 py-2 rounded-2xl bg-[#1d2638]/5 border border-[#1d2638]/12 min-w-[74px]">
+          <span class="block text-xl font-extrabold text-[#7f1f26] leading-none">—</span>
+          <span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4a5568] mt-1">days</span>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="rounded-2xl bg-[#1d2638]/[0.04] border border-[#1d2638]/10 p-4 mb-5">
+        <div class="flex items-start gap-3">
+          <svg class="w-5 h-5 text-[#7f1f26] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+          <div class="min-w-0 flex-1">
+            <p id="gig-venue" class="font-bold text-[#18202c] text-base leading-snug">Ladin Uganda</p>
+            <p id="gig-address" class="text-sm text-[#4a5568] mt-0.5">5 Beit HaBad, Simtat Beit HaBad 5, Tel Aviv-Yafo, 6684208</p>
+            <a id="gig-maps-link" href="https://maps.google.com/?q=Ladin+Uganda+Simtat+Beit+HaBad+5+Tel+Aviv-Yafo" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-1 text-xs font-semibold text-[#2f6493] hover:text-[#1d2638] mt-2 transition">
+              Open in Maps
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p id="gig-note" class="text-sm text-[#2c3545] mb-5 flex items-center gap-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#c99024] shrink-0"></span>
+        <span>With The Shilees</span>
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <!-- Add to Calendar wrapper -->
+        <div class="relative flex-1">
+          <button id="cal-btn" type="button" aria-expanded="false" aria-controls="cal-menu"
+                  class="w-full flex items-center justify-center gap-2.5 bg-[#7f1f26] hover:bg-[#65171d] active:scale-[0.99] text-[#fbf6ed] font-bold text-sm sm:text-base py-3.5 px-5 rounded-2xl transition shadow-lg shadow-[#7f1f26]/20">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3"/>
+              <path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/>
+            </svg>
+            <span>Add to Calendar</span>
+            <svg id="cal-chevron" class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+
+          <!-- Universal iOS + Android Calendar Menu -->
+          <div id="cal-menu" role="menu"
+               class="hidden mt-2 rounded-2xl bg-[#fffcf6] border border-[#1d2638]/15 p-2 shadow-2xl space-y-1">
+            <button id="cal-ics-btn" type="button" role="menuitem"
+                    class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl hover:bg-[#1d2638]/5 text-left transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#1d2638]/10 flex items-center justify-center text-[#1d2638] text-sm font-bold" aria-hidden="true">📅</span>
+                <div>
+                  <span class="block text-sm font-semibold text-[#18202c]">Apple / iOS &amp; Other (.ics)</span>
+                  <span class="block text-xs text-[#4a5568]">Works on iPhone, iPad, Mac &amp; Outlook</span>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-[#7f1f26] shrink-0">Save</span>
+            </button>
+
+            <a id="cal-google-link" href="#" target="_blank" rel="noopener noreferrer" role="menuitem"
+               class="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl hover:bg-[#1d2638]/5 text-left transition">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-[#c99024]/20 flex items-center justify-center text-[#7f5309] text-sm font-bold" aria-hidden="true">G</span>
+                <div>
+                  <span class="block text-sm font-semibold text-[#18202c]">Google Calendar</span>
+                  <span class="block text-xs text-[#4a5568]">Best for Android &amp; desktop web</span>
+                </div>
+              </div>
+              <span class="text-xs font-semibold text-[#7f1f26] shrink-0">Open ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <a id="gig-ticket-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:w-auto items-center justify-center gap-2 bg-[#1d2638]/10 hover:bg-[#1d2638]/15 border border-[#1d2638]/20 text-[#18202c] font-semibold text-sm sm:text-base py-3.5 px-5 rounded-2xl transition whitespace-nowrap">
+          <span>Tickets</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. BANDCAMP EMBED -->
+    <section aria-label="Music on Bandcamp" class="card rounded-3xl p-5 sm:p-6 mb-6">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#4f88b8]/15 border border-[#4f88b8]/30 flex items-center justify-center text-[#285983] font-bold text-xs">
+            BC
+          </span>
+          <div>
+            <h2 class="text-base font-bold text-[#18202c] leading-tight">Listen</h2>
+            <p class="text-xs text-[#4a5568]">Bandcamp player</p>
+          </div>
+        </div>
+        <a id="bandcamp-link" href="https://rpssurfers.bandcamp.com/album/harake-gang" target="_blank" rel="noopener noreferrer"
+           class="text-xs font-semibold text-[#7f1f26] hover:text-[#2f6493] transition whitespace-nowrap">
+          Bandcamp page ↗
+        </a>
+      </div>
+
+      <div id="bandcamp-container" class="rounded-2xl overflow-hidden bg-[#1d2638]/[0.04] border border-[#1d2638]/12">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 3. YOUTUBE PLAYLIST + FEATURED VIDEO SIDE BY SIDE -->
+    <section aria-label="YouTube videos" class="card rounded-3xl p-5 sm:p-6 mb-6">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#7f1f26]/12 border border-[#7f1f26]/25 flex items-center justify-center text-[#7f1f26] font-bold text-xs">
+            YT
+          </span>
+          <div>
+            <h2 class="text-base font-bold text-[#18202c] leading-tight">Watch</h2>
+            <p class="text-xs text-[#4a5568]">Playlist &amp; live at InDnegev</p>
+          </div>
+        </div>
+        <a id="youtube-link" href="https://youtube.com/playlist?list=PLzOly4Dt_SEMdZ5UtUaYFgh3K8l_dlrlO&si=jAZpv4zd-HPT9_wT" target="_blank" rel="noopener noreferrer"
+           class="text-xs font-semibold text-[#7f1f26] hover:text-[#2f6493] transition whitespace-nowrap">
+          Open playlist ↗
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span class="text-xs font-semibold text-[#18202c]">Band Playlist</span>
+          </div>
+          <div id="youtube-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1d2638] border border-[#1d2638]/15 shadow-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5 px-0.5">
+            <span id="featured-video-label" class="text-xs font-semibold text-[#18202c] truncate">Silver Surfer — Live InDnegev 2014</span>
+            <a id="featured-video-link" href="https://www.youtube.com/watch?v=ZRhdd642M60" target="_blank" rel="noopener noreferrer"
+               class="text-[11px] font-semibold text-[#2f6493] hover:text-[#7f1f26] ml-2 shrink-0 transition">
+              YouTube ↗
+            </a>
+          </div>
+          <div id="featured-video-container" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-[#1d2638] border border-[#1d2638]/15 shadow-sm">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="text-center pt-2 text-xs text-[#4a5568] space-y-2">
+      <p id="footer-copy">© 2026 RPS Surfers</p>
+      <div id="edit-helper-wrap" class="flex items-center justify-center gap-4">
+        <button id="open-editor-btn" type="button"
+                class="underline decoration-[#4a5568]/50 underline-offset-4 hover:text-[#7f1f26] hover:decoration-[#7f1f26] transition">
+          Customize &amp; copy GitHub config
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Subtle Editor Modal (for testing your real links & copying CONFIG to GitHub) -->
+  <div id="editor-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#15151b] border border-white/15 rounded-t-3xl sm:rounded-3xl p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 class="text-lg font-bold text-white">Customize Your Page</h3>
+          <p class="text-xs text-[#4a5568]">Preview live, then copy the config block into <code class="text-amber-300">index.html</code> on GitHub.</p>
+        </div>
+        <button id="close-editor-btn" type="button" aria-label="Close editor"
+                class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-zinc-200 flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <form id="editor-form" class="space-y-3.5 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">Band Name</span>
+            <input id="f-bandName" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">Tagline</span>
+            <input id="f-tagline" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">Calendar Event Title</span>
+          <input id="f-title" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">Start Date &amp; Time (ISO)</span>
+            <input id="f-startISO" type="text" placeholder="2027-01-15T21:00:00+02:00" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-amber-400">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">End Date &amp; Time (ISO)</span>
+            <input id="f-endISO" type="text" placeholder="2027-01-15T23:30:00+02:00" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-amber-400">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">Venue Name</span>
+            <input id="f-venue" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+          </label>
+          <label class="block">
+            <span class="text-xs font-medium text-zinc-300">Address / City</span>
+            <input id="f-address" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">Extra Note (doors, guests, entry)</span>
+          <input id="f-note" type="text" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+        </label>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">Tickets URL (optional)</span>
+          <input id="f-ticketUrl" type="url" placeholder="https://..." class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+        </label>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">Bandcamp Embed iframe <code class="text-zinc-400">src</code> URL</span>
+          <input id="f-bandcampEmbedUrl" type="url" placeholder="https://bandcamp.com/EmbeddedPlayer/album=.../" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-amber-400">
+        </label>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">Bandcamp Page URL</span>
+          <input id="f-bandcampPageUrl" type="url" placeholder="https://rpssurfers.bandcamp.com/album/harake-gang" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-amber-400">
+        </label>
+
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-300">YouTube Playlist ID (the <code class="text-zinc-400">PL...</code> part)</span>
+          <input id="f-youtubePlaylistId" type="text" placeholder="PLxxxxxxxxxxxx" class="mt-1 w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white font-mono text-xs focus:outline-none focus:border-amber-400">
+        </label>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="submit" class="flex-1 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold py-2.5 px-4 rounded-xl transition">
+            Apply Preview
+          </button>
+          <button id="copy-config-btn" type="button" class="flex-1 bg-[#1d2638]/10 hover:bg-[#1d2638]/15 border border-[#1d2638]/20 text-[#18202c] font-semibold py-2.5 px-4 rounded-xl transition">
+            Copy Config Snippet
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" role="status" aria-live="polite"
+       class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-[#1d2638] text-[#fbf6ed] text-xs font-bold shadow-xl opacity-0 translate-y-2 transition-all duration-200">
+    Saved!
+  </div>
+
+  <script>
+    let state = structuredClone(DEFAULT_CONFIG);
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function toICSDate(dateObj) {
+      return dateObj.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    }
+
+    function escapeICS(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\r?\n/g, "\\n");
+    }
+
+    function buildGoogleCalendarUrl(gig) {
+      const start = new Date(gig.startISO);
+      const end = gig.endISO ? new Date(gig.endISO) : new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      if (isNaN(start.getTime()) || isNaN(end.getTime())) return "#";
+      const params = new URLSearchParams({
+        action: "TEMPLATE",
+        text: gig.title || `${state.bandName} Live`,
+        dates: `${toICSDate(start)}/${toICSDate(end)}`,
+        details: [gig.note, gig.guestBandUrl ? `${gig.guestBandName || "Guests"}: ${gig.guestBandUrl}` : "", gig.ticketUrl ? `Tickets: ${gig.ticketUrl}` : ""].filter(Boolean).join("\n"),
+        location: [gig.venue, gig.address].filter(Boolean).join(", ")
+      });
+      return `https://calendar.google.com/calendar/render?${params.toString()}`;
+    }
+
+    function downloadICS(gig) {
+      const start = new Date(gig.startISO);
+      const end = gig.endISO ? new Date(gig.endISO) : new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      if (isNaN(start.getTime())) {
+        showToast("Set the gig date in Customize first");
+        return;
+      }
+      const now = toICSDate(new Date());
+      const location = [gig.venue, gig.address].filter(Boolean).join(", ");
+      const description = [gig.note, gig.guestBandUrl ? `${gig.guestBandName || "Guests"}: ${gig.guestBandUrl}` : "", gig.ticketUrl ? `Tickets: ${gig.ticketUrl}` : ""].filter(Boolean).join("\n");
+      const uid = `gig-${start.getTime()}@nextgig.local`;
+
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Next Gig Page//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "BEGIN:VEVENT",
+        `UID:${uid}`,
+        `DTSTAMP:${now}`,
+        `DTSTART:${toICSDate(start)}`,
+        `DTEND:${toICSDate(end)}`,
+        `SUMMARY:${escapeICS(gig.title || `${state.bandName} Live`)}`,
+        `LOCATION:${escapeICS(location)}`,
+        description ? `DESCRIPTION:${escapeICS(description)}` : "",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].filter(Boolean);
+
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const slug = (state.bandName || "band").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      a.download = `${slug || "band"}-next-gig.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Calendar invite (.ics) ready");
+    }
+
+    function render() {
+      const { gig } = state;
+
+      // Header & footer
+      document.title = `Next Gig — ${state.bandName}`;
+      document.getElementById("band-name").textContent = state.bandName;
+      document.getElementById("band-tagline").textContent = state.tagline;
+      document.getElementById("footer-copy").textContent = `© ${new Date().getFullYear()} ${state.bandName}`;
+      document.getElementById("edit-helper-wrap").classList.toggle("hidden", !state.showEditHelper);
+
+      // Date formatting
+      const start = new Date(gig.startISO);
+      const end = gig.endISO ? new Date(gig.endISO) : new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      if (!isNaN(start.getTime())) {
+        const tzOpt = gig.timeZone ? { timeZone: gig.timeZone } : {};
+        const dateFmt = new Intl.DateTimeFormat(undefined, {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          ...tzOpt
+        });
+        const timeFmt = new Intl.DateTimeFormat(undefined, {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+          ...tzOpt
+        });
+        document.getElementById("gig-date-main").textContent = dateFmt.format(start);
+        document.getElementById("gig-time").textContent = !isNaN(end.getTime())
+          ? `${timeFmt.format(start)} – ${timeFmt.format(end)}`
+          : timeFmt.format(start);
+
+        // Countdown badge
+        const now = new Date();
+        const startDay = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const diffDays = Math.round((startDay - today) / 86400000);
+        const cd = document.getElementById("gig-countdown");
+        if (diffDays > 1) {
+          cd.innerHTML = `<span class="block text-xl font-extrabold text-[#7f1f26] leading-none">${diffDays}</span><span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4a5568] mt-1">days</span>`;
+        } else if (diffDays === 1) {
+          cd.innerHTML = `<span class="block text-sm font-extrabold text-[#7f1f26] leading-none">Tomorrow</span><span class="block text-[10px] font-semibold uppercase tracking-wider text-[#4a5568] mt-1">show</span>`;
+        } else if (diffDays === 0) {
+          cd.innerHTML = `<span class="block text-sm font-extrabold text-[#7f1f26] leading-none">Tonight</span><span class="block text-[10px] font-semibold uppercase tracking-wider text-[#7f1f26]/80 mt-1">live</span>`;
+        } else {
+          cd.innerHTML = `<span class="block text-xs font-bold text-zinc-400 leading-none">Past</span><span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500 mt-1">show</span>`;
+        }
+      } else {
+        document.getElementById("gig-date-main").textContent = "Date TBA";
+        document.getElementById("gig-time").textContent = gig.displayTime || "Time TBA";
+        document.getElementById("gig-countdown").innerHTML = `<span class="block text-[11px] font-bold uppercase tracking-wider text-[#7f1f26]">Soon</span>`;
+      }
+
+      // Location & Maps
+      document.getElementById("gig-venue").textContent = gig.venue || "Venue TBA";
+      document.getElementById("gig-address").textContent = gig.address || "";
+      const mapsQuery = encodeURIComponent([gig.venue, gig.address].filter(Boolean).join(", "));
+      document.getElementById("gig-maps-link").href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+
+      // Note & guest band link
+      const noteEl = document.getElementById("gig-note");
+      if (gig.note || gig.guestBandName) {
+        noteEl.classList.remove("hidden");
+        const span = noteEl.querySelector("span:last-child");
+        if (gig.guestBandName && gig.guestBandUrl) {
+          span.innerHTML = `${escapeHtml(gig.note ? gig.note.replace(gig.guestBandName, "") : "With ")}<a href="${escapeHtml(gig.guestBandUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#7f1f26] hover:text-[#2f6493] underline decoration-[#7f1f26]/40 underline-offset-4 transition">${escapeHtml(gig.guestBandName)} ↗</a>`;
+        } else {
+          span.textContent = gig.note;
+        }
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      // Tickets button
+      const ticketLink = document.getElementById("gig-ticket-link");
+      if (gig.ticketUrl) {
+        ticketLink.href = gig.ticketUrl;
+        ticketLink.classList.remove("hidden");
+        ticketLink.classList.add("inline-flex");
+      } else {
+        ticketLink.classList.add("hidden");
+        ticketLink.classList.remove("inline-flex");
+      }
+
+      // Google Calendar link
+      document.getElementById("cal-google-link").href = buildGoogleCalendarUrl(gig);
+
+      // Bandcamp player
+      document.getElementById("bandcamp-link").href = state.bandcampPageUrl || "https://bandcamp.com";
+      const bcBox = document.getElementById("bandcamp-container");
+      if (state.bandcampEmbedUrl && state.bandcampEmbedUrl.startsWith("https://")) {
+        bcBox.innerHTML = `<div class="flex justify-center py-3 px-2"><iframe style="border: 0; width: 100%; max-width: 350px; height: 470px;" src="${escapeHtml(state.bandcampEmbedUrl)}" seamless loading="lazy" title="${escapeHtml(state.bandcampAlbumTitle || "Bandcamp music player")}"><a href="${escapeHtml(state.bandcampPageUrl || "https://rpssurfers.bandcamp.com/album/harake-gang")}">${escapeHtml(state.bandcampAlbumTitle || "Harake Gang")} by ${escapeHtml(state.bandName)}</a></iframe></div>`;
+      } else {
+        bcBox.innerHTML = `
+          <div class="p-5 flex items-center gap-4">
+            <div class="w-16 h-16 shrink-0 rounded-xl bg-gradient-to-br from-[#1d2638] via-[#2c3f5e] to-[#7f1f26] border border-[#1d2638]/20 flex items-end justify-center gap-1 p-3.5" aria-hidden="true">
+              <span class="eq-bar w-1.5 bg-[#e8c166] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#a9cce6] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#f4e9d5] rounded-full"></span>
+              <span class="eq-bar w-1.5 bg-[#e8c166] rounded-full"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-bold text-[#18202c]">${escapeHtml(state.bandcampAlbumTitle || "Listen on Bandcamp")}</p>
+              <p class="text-xs text-[#4a5568] mt-1 leading-relaxed">
+                To enable the inline player, open the album on Bandcamp &rarr; <strong>Share / Embed</strong>, copy the iframe <code class="text-[#7f1f26]">src</code> URL, and paste it into <code class="text-[#18202c]">bandcampEmbedUrl</code> (or via <strong>Customize</strong> below).
+              </p>
+              <a href="${escapeHtml(state.bandcampPageUrl || "https://bandcamp.com")}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 mt-3 px-3 py-1.5 rounded-lg bg-[#285983]/10 hover:bg-[#285983]/20 border border-[#285983]/25 text-[#1d4568] text-xs font-semibold transition">
+                Play ${escapeHtml(state.bandcampAlbumTitle || "album")} on Bandcamp <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        `;
+      }
+
+      // YouTube playlist
+      const ytId = (state.youtubePlaylistId || "").trim();
+      const ytUrl = ytId
+        ? `https://www.youtube.com/playlist?list=${encodeURIComponent(ytId)}`
+        : (state.youtubePlaylistUrl || "https://www.youtube.com");
+      document.getElementById("youtube-link").href = ytUrl;
+      const ytBox = document.getElementById("youtube-container");
+      if (ytId) {
+        ytBox.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(ytId)}" title="Band YouTube playlist" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+      }
+      // Featured live video (Silver Surfer — Live InDnegev 2014)
+      const fvId = (state.featuredVideoId || "").trim();
+      const fvBox = document.getElementById("featured-video-container");
+      const fvLink = document.getElementById("featured-video-link");
+      const fvLabel = document.getElementById("featured-video-label");
+      if (fvLabel) fvLabel.textContent = state.featuredVideoTitle || "Featured Video";
+      if (fvLink) fvLink.href = state.featuredVideoUrl || (fvId ? `https://www.youtube.com/watch?v=${encodeURIComponent(fvId)}` : "https://www.youtube.com");
+      if (fvBox && fvId) {
+        fvBox.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(fvId)}" title="${escapeHtml(state.featuredVideoTitle || "Featured video")}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        ytBox.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center text-center p-6 bg-gradient-to-br from-zinc-900 via-[#161214] to-black">
+            <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-400/30 flex items-center justify-center mb-3">
+              <svg class="w-6 h-6 text-red-400 ml-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5.14v14l11-7-11-7z"/>
+              </svg>
+            </div>
+            <p class="text-sm font-bold text-white">YouTube Playlist Embed Ready</p>
+            <p class="text-xs text-zinc-400 mt-1 max-w-xs leading-relaxed">
+              Add your <code class="text-amber-300">PL...</code> playlist ID to <code class="text-zinc-200">youtubePlaylistId</code> (or click <strong>Customize</strong> below to preview).
+            </p>
+          </div>
+        `;
+      }
+    }
+
+    // Calendar dropdown toggle
+    const calBtn = document.getElementById("cal-btn");
+    const calMenu = document.getElementById("cal-menu");
+    const calChevron = document.getElementById("cal-chevron");
+
+    calBtn.addEventListener("click", () => {
+      const isOpen = !calMenu.classList.contains("hidden");
+      calMenu.classList.toggle("hidden", isOpen);
+      calBtn.setAttribute("aria-expanded", String(!isOpen));
+      calChevron.classList.toggle("rotate-180", !isOpen);
+    });
+
+    document.getElementById("cal-ics-btn").addEventListener("click", () => {
+      downloadICS(state.gig);
+      calMenu.classList.add("hidden");
+      calBtn.setAttribute("aria-expanded", "false");
+      calChevron.classList.remove("rotate-180");
+    });
+
+    document.getElementById("cal-google-link").addEventListener("click", (e) => {
+      if (!state.gig.startISO) {
+        e.preventDefault();
+        showToast("Set the gig date in Customize first");
+      }
+      calMenu.classList.add("hidden");
+      calBtn.setAttribute("aria-expanded", "false");
+      calChevron.classList.remove("rotate-180");
+    });
+
+    // Editor modal
+    const modal = document.getElementById("editor-modal");
+    const openEditorBtn = document.getElementById("open-editor-btn");
+    const closeEditorBtn = document.getElementById("close-editor-btn");
+
+    function populateForm() {
+      document.getElementById("f-bandName").value = state.bandName;
+      document.getElementById("f-tagline").value = state.tagline;
+      document.getElementById("f-title").value = state.gig.title;
+      document.getElementById("f-startISO").value = state.gig.startISO;
+      document.getElementById("f-endISO").value = state.gig.endISO;
+      document.getElementById("f-venue").value = state.gig.venue;
+      document.getElementById("f-address").value = state.gig.address;
+      document.getElementById("f-note").value = state.gig.note;
+      document.getElementById("f-ticketUrl").value = state.gig.ticketUrl;
+      document.getElementById("f-bandcampEmbedUrl").value = state.bandcampEmbedUrl;
+      document.getElementById("f-bandcampPageUrl").value = state.bandcampPageUrl;
+      document.getElementById("f-youtubePlaylistId").value = state.youtubePlaylistId;
+    }
+
+    function readFormIntoState() {
+      state.bandName = document.getElementById("f-bandName").value.trim() || "THE NIGHT SHIFT";
+      state.tagline = document.getElementById("f-tagline").value.trim();
+      state.gig.title = document.getElementById("f-title").value.trim();
+      state.gig.startISO = document.getElementById("f-startISO").value.trim();
+      state.gig.endISO = document.getElementById("f-endISO").value.trim();
+      state.gig.venue = document.getElementById("f-venue").value.trim();
+      state.gig.address = document.getElementById("f-address").value.trim();
+      state.gig.note = document.getElementById("f-note").value.trim();
+      state.gig.ticketUrl = document.getElementById("f-ticketUrl").value.trim();
+      state.bandcampEmbedUrl = document.getElementById("f-bandcampEmbedUrl").value.trim();
+      state.bandcampPageUrl = document.getElementById("f-bandcampPageUrl").value.trim();
+      const rawYt = document.getElementById("f-youtubePlaylistId").value.trim();
+      // Support pasting full YouTube playlist URL or just the ID
+      const match = rawYt.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      state.youtubePlaylistId = match ? match[1] : rawYt;
+      state.youtubePlaylistUrl = state.youtubePlaylistId
+        ? `https://www.youtube.com/playlist?list=${state.youtubePlaylistId}`
+        : state.youtubePlaylistUrl;
+    }
+
+    openEditorBtn.addEventListener("click", () => {
+      populateForm();
+      modal.classList.remove("hidden");
+    });
+
+    closeEditorBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.add("hidden");
+    });
+
+    document.getElementById("editor-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      readFormIntoState();
+      render();
+      modal.classList.add("hidden");
+      showToast("Preview updated!");
+    });
+
+    document.getElementById("copy-config-btn").addEventListener("click", () => {
+      readFormIntoState();
+      render();
+      const snippet = `const DEFAULT_CONFIG = ${JSON.stringify(state, null, 2)};`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(snippet).then(
+          () => showToast("Config copied for GitHub!"),
+          () => fallbackCopy(snippet)
+        );
+      } else {
+        fallbackCopy(snippet);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Config copied for GitHub!");
+      } catch (err) {
+        showToast("Select and copy manually");
+      }
+      document.body.removeChild(ta);
+    }
+
+    render();
+  </script>
+</body>
+</html>
